@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secret Santa 2026 · Haeundae Galbi</title>
+  <style>
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#0f1a15; color:#eef3f0; padding:24px; }
+    .wrap { max-width:820px; margin:0 auto; }
+    .eyebrow { color:#e57a67; font-size:12px; font-weight:700; letter-spacing:.14em; }
+    h1 { margin:6px 0 10px; font-size:36px; }
+    .desc { color:#9eb3a8; font-size:15px; line-height:1.6; margin:0 0 16px; }
+    .notice { background:rgba(92,214,154,.1); border:1px solid rgba(92,214,154,.3); border-radius:10px; padding:12px 14px; margin:16px 0 22px; font-size:14px; line-height:1.5; }
+    .notice strong { color:#5cd69a; }
+    .label { font-size:14px; color:#9eb3a8; margin-bottom:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; }
+    .name-btn { display:block; width:100%; padding:13px 10px; border-radius:10px; border:1px solid #2b4539; background:#16241e; color:#eef3f0; font-size:15px; font-weight:600; cursor:pointer; text-align:center; }
+    .name-btn:hover { border-color:#5cd69a; background:#1e332a; }
+    .panel { margin-top:20px; padding:24px; border-radius:12px; background:#16241e; border:1px solid #2b4539; text-align:center; display:none; }
+    input { padding:10px; font-size:22px; width:160px; text-align:center; letter-spacing:.3em; border-radius:8px; border:1px solid #2b4539; background:#0f1a15; color:#fff; margin:10px 0; }
+    .btn { padding:11px 18px; border-radius:8px; border:none; background:#5cd69a; color:#0b1611; font-weight:700; font-size:15px; cursor:pointer; margin:4px; }
+    .btn-sub { background:#1f332a; color:#eef3f0; border:1px solid #2b4539; }
+    .target { font-size:30px; font-weight:800; color:#5cd69a; margin:12px 0; }
+    .err { color:#e57a67; font-size:14px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">HAEUNDAE GALBI · TEAM GIFT EXCHANGE</div>
+    <h1>Secret Santa 2026</h1>
+    <p class="desc">
+      내 이름을 누르고 내 코드를 입력하면, 내가 선물할 사람이 한 명 나옵니다.<br />
+      Tap your name and enter your code to see who you are giving a gift to.
+    </p>
+    <div class="notice">
+      <strong>★ 개인 코드 4자리가 필요합니다.</strong> 캐롤이 각자에게 따로 보낸 코드를 입력해야 결과가 열립니다.<br />
+      Enter the 4-digit code sent to you privately.
+    </div>
+
+    <div id="gridWrap">
+      <div class="label">이름을 선택하세요 · Choose your name</div>
+      <div class="grid" id="grid">
+        <button type="button" class="name-btn" data-name="Alan (kitchen)">Alan (kitchen)</button>
+        <button type="button" class="name-btn" data-name="Allan (floor)">Allan (floor)</button>
+        <button type="button" class="name-btn" data-name="Anisha">Anisha</button>
+        <button type="button" class="name-btn" data-name="Big Maya">Big Maya</button>
+        <button type="button" class="name-btn" data-name="Bishan">Bishan</button>
+        <button type="button" class="name-btn" data-name="Carol">Carol</button>
+        <button type="button" class="name-btn" data-name="Chadani">Chadani</button>
+        <button type="button" class="name-btn" data-name="Chef Ham">Chef Ham</button>
+        <button type="button" class="name-btn" data-name="Chris">Chris</button>
+        <button type="button" class="name-btn" data-name="Crystal">Crystal</button>
+        <button type="button" class="name-btn" data-name="Deep">Deep</button>
+        <button type="button" class="name-btn" data-name="Doma">Doma</button>
+        <button type="button" class="name-btn" data-name="Dong Dong">Dong Dong</button>
+        <button type="button" class="name-btn" data-name="Hana">Hana</button>
+        <button type="button" class="name-btn" data-name="Hyun Jong">Hyun Jong</button>
+        <button type="button" class="name-btn" data-name="Icha">Icha</button>
+        <button type="button" class="name-btn" data-name="Jen">Jen</button>
+        <button type="button" class="name-btn" data-name="Joan">Joan</button>
+        <button type="button" class="name-btn" data-name="Kim">Kim</button>
+        <button type="button" class="name-btn" data-name="Liam">Liam</button>
+        <button type="button" class="name-btn" data-name="Lucas">Lucas</button>
+        <button type="button" class="name-btn" data-name="Matt">Matt</button>
+        <button type="button" class="name-btn" data-name="Min Seong">Min Seong</button>
+        <button type="button" class="name-btn" data-name="Momota">Momota</button>
+        <button type="button" class="name-btn" data-name="Nick">Nick</button>
+        <button type="button" class="name-btn" data-name="Peyton">Peyton</button>
+        <button type="button" class="name-btn" data-name="Phoebe">Phoebe</button>
+        <button type="button" class="name-btn" data-name="Renu">Renu</button>
+        <button type="button" class="name-btn" data-name="Small Maya">Small Maya</button>
+        <button type="button" class="name-btn" data-name="Sona">Sona</button>
+        <button type="button" class="name-btn" data-name="Suraj">Suraj</button>
+        <button type="button" class="name-btn" data-name="Yoon">Yoon</button>
+      </div>
+    </div>
+
+    <div class="panel" id="codePanel">
+      <h2 id="who" style="margin:0 0 6px;"></h2>
+      <div class="desc" style="margin-bottom:6px;">4자리 개인 코드를 입력하세요 · Enter your 4-digit code</div>
+      <input id="code" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div>
+        <button type="button" class="btn" id="checkBtn">확인 · Reveal</button>
+        <button type="button" class="btn btn-sub" id="backBtn1">뒤로 · Back</button>
+      </div>
+      <div class="err" id="errMsg" style="display:none;">코드가 올바르지 않습니다. 다시 확인해 주세요.</div>
+    </div>
+
+    <div class="panel" id="resultPanel">
+      <div class="desc" style="margin-bottom:4px;">당신이 선물을 준비할 대상은 · You are giving a gift to:</div>
+      <div class="target" id="targetName"></div>
+      <div>
+        <button type="button" class="btn btn-sub" id="hideBtn">숨기기 / 보기</button>
+        <button type="button" class="btn btn-sub" id="backBtn2">처음으로 · Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      "Alan (kitchen)": ["1042", "Nick"], "Allan (floor)": ["2185", "Jen"], "Anisha": ["3391", "Chef Ham"], "Big Maya": ["4427", "Yoon"],
+      "Bishan": ["5510", "Crystal"], "Carol": ["6634", "Deep"], "Chadani": ["7748", "Lucas"], "Chef Ham": ["8819", "Sona"],
+      "Chris": ["1923", "Anisha"], "Crystal": ["2836", "Hyun Jong"], "Deep": ["3745", "Phoebe"], "Doma": ["4651", "Alan (kitchen)"],
+      "Dong Dong": ["5562", "Small Maya"], "Hana": ["6473", "Matt"], "Hyun Jong": ["7384", "Chadani"], "Icha": ["8295", "Kim"],
+      "Jen": ["9106", "Suraj"], "Joan": ["1527", "Hana"], "Kim": ["2438", "Dong Dong"], "Liam": ["3349", "Peyton"],
+      "Lucas": ["4250", "Icha"], "Matt": ["5161", "Bishan"], "Min Seong": ["6072", "Doma"], "Momota": ["7983", "Allan (floor)"],
+      "Nick": ["8894", "Min Seong"], "Peyton": ["9705", "Momota"], "Phoebe": ["1616", "Big Maya"], "Renu": ["2527", "Joan"],
+      "Small Maya": ["3438", "Renu"], "Sona": ["4349", "Carol"], "Suraj": ["5250", "Chris"], "Yoon": ["6161", "Liam"]
+    };
+
+    let selected = "";
+    let currentTarget = "";
+    let hidden = false;
+
+    const gridWrap = document.getElementById("gridWrap");
+    const codePanel = document.getElementById("codePanel");
+    const resultPanel = document.getElementById("resultPanel");
+    const codeInput = document.getElementById("code");
+    const errMsg = document.getElementById("errMsg");
+    const targetName = document.getElementById("targetName");
+
+    function showGrid() {
+      codePanel.style.display = "none";
+      resultPanel.style.display = "none";
+      gridWrap.style.display = "block";
+    }
+
+    function checkCode() {
+      const code = codeInput.value.trim();
+      const row = DATA[selected];
+      if (row && code === row[0]) {
+        currentTarget = row[1];
+        hidden = false;
+        targetName.textContent = currentTarget;
+        errMsg.style.display = "none";
+        codePanel.style.display = "none";
+        resultPanel.style.display = "block";
+      } else {
+        errMsg.style.display = "block";
+      }
+    }
+
+    document.querySelectorAll(".name-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selected = btn.dataset.name;
+        document.getElementById("who").textContent = selected;
+        codeInput.value = "";
+        errMsg.style.display = "none";
+        gridWrap.style.display = "none";
+        resultPanel.style.display = "none";
+        codePanel.style.display = "block";
+        codeInput.focus();
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", checkCode);
+    codeInput.addEventListener("keydown", e => { if (e.key === "Enter") checkCode(); });
+    document.getElementById("backBtn1").addEventListener("click", showGrid);
+    document.getElementById("backBtn2").addEventListener("click", showGrid);
+    document.getElementById("hideBtn").addEventListener("click", () => {
+      hidden = !hidden;
+      targetName.textContent = hidden ? "•••••" : currentTarget;
+    });
+  </script>
+</body>
+</html>
